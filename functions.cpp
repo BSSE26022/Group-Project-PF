@@ -1,7 +1,7 @@
 #include "functions.h"
 using namespace std;
 
-
+//equipment management
         //Functions File
 
 //Financial management
