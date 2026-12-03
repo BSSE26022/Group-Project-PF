@@ -1,8 +1,10 @@
-#include <iostream>
-using namespace std;
+#include "functions.h"
+
+         //Main File
 
 
 int main() {
-    cout << "Hello, World!" << endl;
+    string word = "Hello, World!";
+    cout << word << endl;
     return 0;
 }
