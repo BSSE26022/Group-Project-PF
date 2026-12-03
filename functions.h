@@ -4,3 +4,4 @@ using namespace std;
 
 
 //        Functions Header File
+int financing(int);
