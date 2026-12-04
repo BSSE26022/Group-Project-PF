@@ -4,7 +4,6 @@
 
 
 int main() {
-    string word = "Hello, World!";
-    cout << word << endl;
+    string arr[200];
     return 0;
 }
