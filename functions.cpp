@@ -23,7 +23,7 @@ int financing(int reg){
         
         return 0;
 }
-
+//lelelelele
 // Managing performances  
 // SAAD CHECK ISSUE
 // SAAD CHECK 2
