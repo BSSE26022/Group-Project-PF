@@ -6,7 +6,7 @@ using namespace std;
 //Regiteration module
 int registeration(string arr[],int size){
     int i = 0;
-    do{
+    do{ 
         cin>>arr[i];
         i++;
     }while (arr[i-1] != "-1" && i < 200);
@@ -22,7 +22,7 @@ int financing(int reg){
         //Then i could use if condition to compare names and calculate cost by using it's quantity and known price
         
         return 0;
-}
+} 
 //lelelelele
 // Managing performances  
 // SAAD CHECK ISSUE
