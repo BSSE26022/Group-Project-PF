@@ -25,7 +25,18 @@ int financing(int reg){
 }
 //lelelelele
 // Managing performances  
-// SAAD CHECK ISSUE
-// SAAD CHECK 2
 //equipment management
-//Push 1
+void addEquipment(string arr[][2],int row,int topPointer) {
+    int c;
+    int empty;
+    do{
+        cout << "";
+
+    } while (c != -1);
+}
+void Delete() {
+
+}
+void CheckEquip() {
+
+}
