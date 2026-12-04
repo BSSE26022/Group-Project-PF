@@ -12,3 +12,4 @@ int financing(int reg){
 }
 // Managing performances  
 // SAAD CHECK ISSUE
+// SAAD CHECK 2
