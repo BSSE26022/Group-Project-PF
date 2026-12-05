@@ -339,4 +339,24 @@ void equipmentMenu()
 
     } while (choice != 7);
 }
+void feedback() {
+    int Event_rating;
+    int Food_rating;
+    string good_experiance;
+    string bad_experiance;
+    string perform_better;
+    string come_again;
+    cout << "Rate your Experiance from 1 to 10: " << endl;
+    cin >> Event_rating;
+    cout << "Rate the Food Experiance from 1 to 10" << endl;
+    cin >> Food_rating;
+    cout << "What was Something you liked About This Event: " << endl;
+    cin >> good_experiance;
+    cout << "What was Something you didn't like about the Event: " << endl;
+    cin >> bad_experiance;
+    cout << "What do you Think We Would Have Done that Would Have Made the Event Better and More Enjoyable for You: " << endl;
+    cin >> perform_better;
+    cout << "Would You Come Again to Next Event We Hold or Suggest it to Someone: " << endl;
+    cin >> come_again;
+}
 
