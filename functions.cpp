@@ -30,35 +30,65 @@ int financing(int reg){
 //EQUIPMENT MANAGEMENT MODULE
 
 // ADD EQUIPMENT
-void addEquipment(string name[], int quantity[],int available[], int assigned[], int &count)
+void addEquipment(string Equipment[][2],int rows, int &count)
 {
-    cout<<"Enter the name of Equipment: "<<endl;
-    cin >> name[count];
-
-    // Check duplicate name
-    for (int i=0; i<count; i++)
-    {
-        if (name[i] == name[count])
-        {
-            cout << "This Equipment Already Exists!"<<endl;
-            return;
+    int choice;
+    if (count < 7)
+    do{
+        bool DoesExists = false;
+        cout << "1. Piano"<<endl;
+        cout << "2. Guitar"<<endl;
+        cout << "3. Drums"<<endl;
+        cout << "4. Mics"<<endl;
+        cout << "5. Chairs"<<endl;
+        cout << "6. Tables"<<endl;
+        cout << "7. Decoration"<<endl;
+        cout << "8. Cutlery"<<endl;
+        cout << "9. Speakers"<<endl;
+        cout << "10. DJ system"<<endl;
+        cout << "11. Exit"<<endl;
+        cout << "Enter Your Choice: ";
+        cin >> choice;
+        switch (choice){
+            case 1:{
+                int i = 0;
+                while (i < count){
+                    if (Equipment[i][0] == "Piano")
+                    {
+                        cout << "This Equipment Already Exists!"<<endl;
+                        DoesExists = true;
+                        continue;
+                    }
+                    i++;
+                }
+                if (DoesExists){
+                    cout<<"Enter quantity: ";
+                    cin>>Equipment[i][1];
+                    if (stoi(Equipment[i][1]) < 0){
+                        cout<<"Invalid input"<<endl;
+                        Equipment[i][1] = "0";
+                    }
+                    else if(stoi(Equipment[i][1]) > 2){
+                        cout<<"What are you gonna do with so many pianos"<<endl;
+                        Equipment[i][1] = "0";
+                    }
+                }
+                else{
+                    Equipment[count][0] = "Piano";
+                    cout<<"Enter quantity: ";
+                    cin>>Equipment[i][1];
+                    if (stoi(Equipment[i][1]) < 0){
+                        cout<<"Invalid input"<<endl;
+                        Equipment[i][1] = "0";
+                    }
+                    else if(stoi(Equipment[i][1]) > 2){
+                        cout<<"What are you gonna do with so many pianos"<<endl;
+                        Equipment[i][1] = "0";
+                    }
+                }
+            }
         }
-    }
-
-    cout << "Enter the Quantity: "<<endl;
-    cin>>quantity[count];
-    if (quantity[count]<=0)
-    {
-        cout << "Invalid Quantity!"<<endl;
-        return;
-    }
-
-    available[count] = quantity[count];
-    assigned[count] = 0;
-
-    count++;
-
-    cout << "Equipment Added Successfully!"<<endl;
+    }while(choice != 8);
 }
 
 // SEARCH EQUIPMENT
