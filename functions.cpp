@@ -3,23 +3,22 @@
 
         //Functions File
 //Regiteration module
-int registeration(string name[], int capacity){
+int registeration(){
     ofstream outfile("Regiterations.txt");
     int size = 0;
+    string name;
     string Id;
 
     if (!outfile.is_open()){
         return 0;
     }
 
-    while (size < capacity){
+    while (size < 200){
         cout << "Enter your Name or enter -1 to stop: ";
         cin >> name[size];
-
-        if (name[size] == "-1"){
+        if (name == "-1"){
             break;
         }
-
         cout << "Enter your id number (BSxxxx): ";
         cin >> Id;
         outfile << name[size] << " " << Id << endl;
@@ -29,6 +28,41 @@ int registeration(string name[], int capacity){
     outfile.close();
     return size;
 }
+bool verifyAttendee()
+{
+    ifstream infile("Regiterations.txt");
+
+    if(!infile.is_open())
+    {
+        cout << "Unable to open registration file!" << endl;
+        return false;
+    }
+
+    string enteredName, enteredId;
+
+    cout << "Enter Attendee Name: ";
+    cin >> enteredName;
+
+    cout << "Enter Attendee ID: ";
+    cin >> enteredId;
+
+    string fileName, fileId;
+
+    while(infile >> fileName >> fileId)
+    {
+        if(fileName == enteredName && fileId == enteredId)
+        {
+            cout << "Verification Successful!" << endl;
+            infile.close();
+            return true;
+        }
+    }
+
+    infile.close();
+
+    cout << "Attendee Not Found!" << endl;
+    return false;
+}
 
 //Financial management
 int financing(int reg, string arr[][2], int count){
@@ -36,6 +70,7 @@ int financing(int reg, string arr[][2], int count){
         int food_total = 2000*reg;
         int Equipment_total = 0;
         int venue_total = 20000;
+        count--;
         do{
             if (arr[count][0] == "Piano"){
                 Equipment_total += stoi(arr[count][1]) * 10000;
@@ -69,26 +104,31 @@ int financing(int reg, string arr[][2], int count){
             }
             count--;
         }while (count >= 0);
+        cout<<"Food total = "<<food_total<<endl;
+        cout<<"Venue total = "<<venue_total<<endl;
         total = Equipment_total + food_total + venue_total;
         return total;
 }
-bool IsProfit(int Spendings, int reg){
+void IsProfit(int Spendings, int reg){
     int reg_total = reg * 3500;
-    int service_payment = 50000;
-    int delta = (reg_total + service_payment) - Spendings;
+    int food_sponsor = 30000;
+    int Jewelery_sponsor = 40000;
+    int delta = (reg_total + food_sponsor + Jewelery_sponsor) - Spendings;
+    cout<<"Regiteration total = "<<reg_total<<endl;
+    cout<<"Food sponsor total = "<<food_sponsor<<endl;
+    cout<<"Jewelery sponsor total = "<<Jewelery_sponsor<<endl;
     if (delta > 0){
         cout<<"Your profit is = "<<delta<<endl;
-        return true;
     }
     else{
         cout<<"your loss is = "<<-(delta)<<endl;
-        return false;
     }
 }
 
 void addEquipment(string Equipment[][2],int rows, int &count)
 {
     int choice;
+    int quantity;
     if (count < rows)
         do
         {
@@ -124,7 +164,8 @@ void addEquipment(string Equipment[][2],int rows, int &count)
                     if (DoesExists)
                     {
                         cout<<"Enter quantity: ";
-                        cin>>Equipment[i][1];
+                        cin>>quantity;
+                        Equipment[i][1] =to_string(stoi(Equipment[i][1]) + quantity);
                         if (stoi(Equipment[i][1]) < 0)
                         {
                             cout<<"Invalid input"<<endl;
@@ -133,7 +174,7 @@ void addEquipment(string Equipment[][2],int rows, int &count)
                         else if(stoi(Equipment[i][1]) > 2)
                         {
                             cout<<"What are you gonna do with so many pianos"<<endl;
-                            Equipment[i][1] = "0";
+                            Equipment[i][1] =to_string(stoi(Equipment[i][1]) + quantity);
                         }
                     }
                     else
@@ -171,7 +212,8 @@ void addEquipment(string Equipment[][2],int rows, int &count)
                     if (DoesExists)
                     {
                         cout << "Enter quantity: ";
-                        cin >> Equipment[i][1];
+                        cin>>quantity;
+                        Equipment[i][1] =to_string(stoi(Equipment[i][1]) + quantity);
                     }
                     else
                     {
@@ -198,7 +240,8 @@ void addEquipment(string Equipment[][2],int rows, int &count)
                     if (DoesExists)
                     {
                         cout << "Enter quantity: ";
-                        cin >> Equipment[i][1];
+                        cin>>quantity;
+                        Equipment[i][1] =to_string(stoi(Equipment[i][1]) + quantity);
                     }
                     else
                     {
@@ -225,7 +268,8 @@ void addEquipment(string Equipment[][2],int rows, int &count)
                     if (DoesExists)
                     {
                         cout << "Enter quantity: ";
-                        cin >> Equipment[i][1];
+                        cin>>quantity;
+                        Equipment[i][1] =to_string(stoi(Equipment[i][1]) + quantity);
                     }
                     else
                     {
@@ -252,7 +296,8 @@ void addEquipment(string Equipment[][2],int rows, int &count)
                     if (DoesExists)
                     {
                         cout << "Enter quantity: ";
-                        cin >> Equipment[i][1];
+                        cin>>quantity;
+                        Equipment[i][1] =to_string(stoi(Equipment[i][1]) + quantity);
                     }
                     else
                     {
@@ -279,7 +324,8 @@ void addEquipment(string Equipment[][2],int rows, int &count)
                     if (DoesExists)
                     {
                         cout << "Enter quantity: ";
-                        cin >> Equipment[i][1];
+                        cin>>quantity;
+                        Equipment[i][1] =to_string(stoi(Equipment[i][1]) + quantity);
                     }
                     else
                     {
@@ -306,7 +352,8 @@ void addEquipment(string Equipment[][2],int rows, int &count)
                     if (DoesExists)
                     {
                         cout << "Enter quantity: ";
-                        cin >> Equipment[i][1];
+                        cin>>quantity;
+                        Equipment[i][1] =to_string(stoi(Equipment[i][1]) + quantity);
                     }
                     else
                     {
@@ -333,7 +380,8 @@ void addEquipment(string Equipment[][2],int rows, int &count)
                     if (DoesExists)
                     {
                         cout << "Enter quantity: ";
-                        cin >> Equipment[i][1];
+                        cin>>quantity;
+                        Equipment[i][1] =to_string(stoi(Equipment[i][1]) + quantity);
                     }
                     else
                     {
@@ -360,7 +408,8 @@ void addEquipment(string Equipment[][2],int rows, int &count)
                     if (DoesExists)
                     {
                         cout << "Enter quantity: ";
-                        cin >> Equipment[i][1];
+                        cin>>quantity;
+                        Equipment[i][1] =to_string(stoi(Equipment[i][1]) + quantity);
                     }
                     else
                     {
@@ -387,13 +436,31 @@ void addEquipment(string Equipment[][2],int rows, int &count)
                     if (DoesExists)
                     {
                         cout << "Enter quantity: ";
-                        cin >> Equipment[i][1];
+                        cin>>quantity;
+                        Equipment[i][1] =to_string(stoi(Equipment[i][1]) + quantity);
+                        if (stoi(Equipment[i][1]) < 0){
+                            cout<<"Invalid input"<<endl;
+                            Equipment[i][1] = "0";
+                        }
+                        else if(stoi(Equipment[i][1]) > 2)
+                        {
+                            cout<<"What are you gonna do with so many pianos"<<endl;
+                            Equipment[i][1] =to_string(stoi(Equipment[i][1]) - quantity);
+                        }
                     }
                     else
                     {
                         Equipment[count][0] = "DJ system";
-                        cout << "Enter quantity: ";
-                        cin >> Equipment[count][1];
+                        cin>>quantity;
+                        if (stoi(Equipment[i][1]) < 0){
+                            cout<<"Invalid input"<<endl;
+                            Equipment[i][1] = "0";
+                        }
+                        else if(stoi(Equipment[i][1]) > 2)
+                        {
+                            cout<<"What are you gonna do with so many Dj systems"<<endl;
+                            Equipment[i][1] =to_string(stoi(Equipment[i][1]) - quantity);
+                        }
                         count++;
                     }
                     break;
@@ -409,386 +476,64 @@ void addEquipment(string Equipment[][2],int rows, int &count)
 
 // DELETE EQUIPMENT
 
-void deleteEquipment(string Equipment[][2],int rows, int &count)
+void deleteEquipment(string Equipment[][2], int &count)
 {
-    int choice;
-    if (count > 0)
-        do
-        {
-            bool DoesExists = false;
-            cout << "1. Piano"<<endl;
-            cout << "2. Guitar"<<endl;
-            cout << "3. Drums"<<endl;
-            cout << "4. Mics"<<endl;
-            cout << "5. Chairs"<<endl;
-            cout << "6. Tables"<<endl;
-            cout << "7. Decoration"<<endl;
-            cout << "8. Cutlery"<<endl;
-            cout << "9. Speakers"<<endl;
-            cout << "10. DJ system"<<endl;
-            cout << "11. Exit"<<endl;
-            cout << "Enter Your Choice: ";
-            cin >> choice;
-            switch (choice)
-            {
-                case 1:
-                {
-                    int i = 0;
-                    while (i < count)
-                    {
-                        if (Equipment[i][0] == "Piano")
-                        {
-                            DoesExists = true;
-                            break;
-                        }
-                        i++;
-                    }
-                    if (DoesExists)
-                    {
-                        while (i < count - 1)
-                        {
-                            Equipment[i][0] = Equipment[i+1][0];
-                            Equipment[i][1] = Equipment[i+1][1];
-                            i++;
-                        }
-                        Equipment[i][0] = "";
-                        Equipment[i][1] = "";
-                        count--;
-                        cout << "Equipment Deleted!" << endl;
-                    }
-                    else
-                    {
-                        cout << "This Equipment Does Not Exist!" << endl;
-                    }
-                    break;
-                }
-                case 2:
-                {
-                    int i = 0;
-                    while (i < count)
-                    {
-                        if (Equipment[i][0] == "Guitar")
-                        {
-                            DoesExists = true;
-                            break;
-                        }
-                        i++;
-                    }
-                    if (DoesExists)
-                    {
-                        while (i < count - 1)
-                        {
-                            Equipment[i][0] = Equipment[i+1][0];
-                            Equipment[i][1] = Equipment[i+1][1];
-                            i++;
-                        }
-                        Equipment[i][0] = "";
-                        Equipment[i][1] = "";
-                        count--;
-                        cout << "Equipment Deleted!" << endl;
-                    }
-                    else
-                    { 
-                        cout << "This Equipment Does Not Exist!" << endl;
-                    }
-                    break;
-                }
-                case 3:
-                {
-                    int i = 0;
-                    while (i < count)
-                    {
-                        if (Equipment[i][0] == "Drums")
-                        {
-                            DoesExists = true;
-                            break;
-                        }
-                        i++;
-                    }
-                    if (DoesExists)
-                    {
-                        while (i < count - 1)
-                        {
-                            Equipment[i][0] = Equipment[i+1][0];
-                            Equipment[i][1] = Equipment[i+1][1];
-                            i++;
-                        }
-                        Equipment[i][0] = "";
-                        Equipment[i][1] = "";
-                        count--;
-                        cout << "Equipment Deleted!" << endl;
-                    }
-                    else
-                    {
-                        cout << "This Equipment Does Not Exist!" << endl;
-                    }
-                    break;
-                }
-                case 4:
-                {
-                    int i = 0;
-                    while (i < count)
-                    {
-                        if (Equipment[i][0] == "Mics")
-                        {
-                            DoesExists = true;
-                            break;
-                        }
-                        i++;
-                    }
-                    if (DoesExists)
-                    {
-                        while (i < count - 1)
-                        {
-                            Equipment[i][0] = Equipment[i+1][0];
-                            Equipment[i][1] = Equipment[i+1][1];
-                            i++;
-                        }
-                        Equipment[i][0] = "";
-                        Equipment[i][1] = "";
-                        count--;
-                        cout << "Equipment Deleted!" << endl;
-                    }
-                    else
-                    {
-                        cout << "This Equipment Does Not Exist!" << endl;
-                    }
-                    break;
-                }
-                case 5:
-                {
-                    int i = 0;
-                    while (i < count)
-                    {
-                        if (Equipment[i][0] == "Chairs")
-                        {
-                            DoesExists = true;
-                            break;
-                        }
-                        i++;
-                    }
-                    if (DoesExists)
-                    {
-                        while (i < count - 1)
-                        {
-                            Equipment[i][0] = Equipment[i+1][0];
-                            Equipment[i][1] = Equipment[i+1][1];
-                            i++;
-                        }
-                        Equipment[i][0] = "";
-                        Equipment[i][1] = "";
-                        count--;
-                        cout << "Equipment Deleted!" << endl;
-                    }
-                    else
-                    {
-                        cout << "This Equipment Does Not Exist!" << endl;
-                    }
-                    break;
-                }
-                case 6:
-                {
-                    int i = 0;
-                    while (i < count)
-                    {
-                        if (Equipment[i][0] == "Tables")
-                        {
-                            DoesExists = true;
-                            break;
-                        }
-                        i++;
-                    }
-                    if (DoesExists)
-                    {
-                        while (i < count - 1)
-                        {
-                            Equipment[i][0] = Equipment[i+1][0];
-                            Equipment[i][1] = Equipment[i+1][1];
-                            i++;
-                        }
-                        Equipment[i][0] = "";
-                        Equipment[i][1] = "";
-                        count--;
-                        cout << "Equipment Deleted!" << endl;
-                    }
-                    else
-                    {
-                        cout << "This Equipment Does Not Exist!" << endl;
-                    }
-                    break;
-                }
-                case 7:
-                {
-                    int i = 0;
-                    while (i < count)
-                    {
-                        if (Equipment[i][0] == "Decoration")
-                        {
-                            DoesExists = true;
-                            break;
-                        }
-                        i++;
-                    }
-                    if (DoesExists)
-                    {
-                        while (i < count - 1)
-                        {
-                            Equipment[i][0] = Equipment[i+1][0];
-                            Equipment[i][1] = Equipment[i+1][1];
-                            i++;
-                        }
-                        Equipment[i][0] = "";
-                        Equipment[i][1] = "";
-                        count--;
-                        cout << "Equipment Deleted!" << endl;
-                    }
-                    else
-                    {
-                        cout << "This Equipment Does Not Exist!" << endl;
-                    }
-                    break;
-                }
-                case 8:
-                {
-                    int i = 0;
-                    while (i < count)
-                    {
-                        if (Equipment[i][0] == "Cutlery")
-                        {
-                            DoesExists = true;
-                            break;
-                        }
-                        i++;
-                    }
-                    if (DoesExists)
-                    {
-                        while (i < count - 1)
-                        {
-                            Equipment[i][0] = Equipment[i+1][0];
-                            Equipment[i][1] = Equipment[i+1][1];
-                            i++;
-                        }
-                        Equipment[i][0] = "";
-                        Equipment[i][1] = "";
-                        count--;
-                        cout << "Equipment Deleted!" << endl;
-                    }
-                    else
-                    {
-                        cout << "This Equipment Does Not Exist!" << endl;
-                    }
-                    break;
-                }
-                case 9:
-                {
-                    int i = 0;
-                    while (i < count)
-                    {
-                        if (Equipment[i][0] == "Speakers")
-                        {
-                            DoesExists = true;
-                            break;
-                        }
-                        i++;
-                    }
-                    if (DoesExists)
-                    {
-                        while (i < count - 1)
-                        {
-                            Equipment[i][0] = Equipment[i+1][0];
-                            Equipment[i][1] = Equipment[i+1][1];
-                            i++;
-                        }
-                        Equipment[i][0] = "";
-                        Equipment[i][1] = "";
-                        count--;
-                        cout << "Equipment Deleted!" << endl;
-                    }
-                    else
-                    {
-                        cout << "This Equipment Does Not Exist!" << endl;
-                    }
-                    break;
-                }
-                case 10:
-                {
-                    int i = 0;
-                    while (i < count)
-                    {
-                        if (Equipment[i][0] == "DJ system")
-                        {
-                            DoesExists = true;
-                            break;
-                        }
-                        i++;
-                    }
-                    if (DoesExists)
-                    {
-                        while (i < count - 1)
-                        {
-                            Equipment[i][0] = Equipment[i+1][0];
-                            Equipment[i][1] = Equipment[i+1][1];
-                            i++;
-                        }
-                        Equipment[i][0] = "";
-                        Equipment[i][1] = "";
-                        count--;
-                        cout << "Equipment Deleted!" << endl;
-                    }
-                    else
-                    {
-                        cout << "This Equipment Does Not Exist!" << endl;
-                    }
-                    break;
-                }
-                case 11:
-                    return;
-                default:
-                    cout << "Invalid Choice!" << endl;
-            }
-        }
-        while(choice != 11);
-}
-
-
-
-// RETURN EQUIPMENT
-void returnEquipment(string name[], int available[],  int assigned[], int count)
-{
-    string searchName;
-    int amount;
-
-    cout << "Enter Equipment Name: "<<endl;
-    cin >> searchName;
-
-    for (int i = 0; i < count; i++)
+    if(count == 0)
     {
-        if (name[i] == searchName)
-        {
-            cout << "Assigned Quantity: " << assigned[i] << endl;
-
-            cout << "Enter Quantity to Return: "<<endl;
-            cin >> amount;
-
-            if (amount > 0 && amount <= assigned[i])
-            {
-                available[i] = available[i] + amount;
-                assigned[i] = assigned[i] - amount;
-
-                cout << "Equipment Returned Successfully!"<<endl;
-                cout << "Available Quantity: " << available[i] << endl;
-            }
-            else
-            {
-                cout << "Invalid Return Quantity!"<<endl;
-            }
-
-            return;
-        }
+        cout << "No Equipment Added!" << endl;
+        return;
     }
 
-    cout << "Equipment Not Found!"<<endl;
+    cout << "\nCurrent Equipment:\n";
+
+    for(int i = 0; i < count; i++)
+    {
+        cout << i + 1 << ". "
+             << Equipment[i][0]
+             << " (Qty: " << Equipment[i][1] << ")"
+             << endl;
+    }
+
+    int choice;
+    cout << "\nEnter Equipment Number To Delete: ";
+    cin >> choice;
+
+    if(choice < 1 || choice > count)
+    {
+        cout << "Invalid Choice!" << endl;
+        return;
+    }
+
+    choice--; // convert to index
+
+    int quantity;
+    cout << "Enter Quantity To Remove: ";
+    cin >> quantity;
+
+    int currentQty = stoi(Equipment[choice][1]);
+
+    if(quantity >= currentQty)
+    {
+        // Delete entire equipment
+        for(int i = choice; i < count - 1; i++)
+        {
+            Equipment[i][0] = Equipment[i + 1][0];
+            Equipment[i][1] = Equipment[i + 1][1];
+        }
+
+        count--;
+
+        cout << "Equipment Removed Completely!" << endl;
+    }
+    else
+    {
+        currentQty -= quantity;
+        Equipment[choice][1] = to_string(currentQty);
+
+        cout << "Quantity Updated!" << endl;
+    }
 }
+
 
 
             // EQUIPMENT MENU
@@ -853,9 +598,16 @@ void addPerformance(string name[], string type[], string time[], int &total, int
             case 1:{
                 type[total] = "Singing";
                 for (int i = 0; i < 4; i++){
-                    cout<<"Enter your name or enter - for "<< 3-i<<" times"<<endl;
-                    cin>>name[name_total];
-                    name_total++;
+                    if (i > 0){
+                        cout<<"Enter your name or enter - for "<< 4-i<<" times"<<endl;
+                        cin>>name[name_total];
+                        name_total++;
+                    }
+                    else{
+                        cout<<"Enter your name: ";
+                        cin>>name[name_total];
+                        name_total++;
+                    }
                 }
                 total++;
                 break;
@@ -1033,7 +785,7 @@ void managePerformances(string name[], string type[], string time[], int &total 
                 displayPerformances(name, type, time, total);
                 break;
 
-            case 5:
+            case 4:
                 cout << "Exiting Performance Management..." << endl;
                 break;
 
