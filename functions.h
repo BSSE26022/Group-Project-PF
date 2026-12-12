@@ -5,12 +5,12 @@ using namespace std;
 
 
 //        Functions Header File
-int financing(int,int[][2],int);
-int registeration(string[],int);
-void addEquipment(string name[], int quantity[],int available[], int assigned[], int &count);
-void searchEquipment(string name[], int quantity[], int available[], int count);
-void updateEquipment(string name[], int quantity[], int available[], int assigned[], int count);
-void deleteEquipment(string name[], int quantity[],int available[], int assigned[], int &count);
-void assignEquipment(string name[], int available[], int assigned[], int count);
-void returnEquipment(string name[], int available[],  int assigned[], int count);
+int registeration(string name[], int capacity);
+void managePerformances(string name[], string type[], string time[], int &total, int &name_total);
+void addEquipment(string equipment[][2], int rows, int &count);
+void deleteEquipment(string equipment[][2], int rows, int &count);
 void equipmentMenu();
+void equipmentMenu(string equipment[][2], int rows, int &count);
+int financing(int reg, string equipment[][2], int count);
+bool IsProfit(int Spendings, int reg);
+void feedback();

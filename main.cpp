@@ -1,17 +1,31 @@
 #include "functions.h"
 
-         //Main File
-
-
 int main() {
-    string arr[200];
-    int choice = 0;
-     
-        // Registrations
-    cout << "Registrations" << endl;
-    int r =registeration(arr, 200);
-    cout << "Number of Registrations = " << r;
+    string registeredNames[200];
 
+    cout << "Registrations" << endl;
+    int registrations = registeration(registeredNames, 200);
+    cout << "Number of Registrations = " << registrations << endl;
+
+    string performanceNames[40];
+    string performanceTypes[10];
+    string performanceTimes[10];
+    int performanceCount = 0;
+    int performanceNameCount = 0;
+
+    managePerformances(performanceNames, performanceTypes, performanceTimes,
+                       performanceCount, performanceNameCount);
+
+    string equipment[10][2];
+    int equipmentCount = 0;
+
+    equipmentMenu(equipment, 10, equipmentCount);
+
+    int spendings = financing(registrations, equipment, equipmentCount);
+    cout << "Total Cost = " << spendings << endl;
+    IsProfit(spendings, registrations);
+
+    feedback();
 
     return 0;
 }

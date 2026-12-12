@@ -3,28 +3,31 @@
 
         //Functions File
 //Regiteration module
-int registeration(){
-    ofstream outfile ("Regiterations.txt");
+int registeration(string name[], int capacity){
+    ofstream outfile("Regiterations.txt");
     int size = 0;
-    string name;
-    int Id;
-    if (outfile.is_open()){
-        int i = 0;
-        do{ 
-            cout<<"Enter your Name or enter -1 to st0p: ";
-            cin>>name;
-            cout<<"Enter you id number: ";
-            cin>>Id;
-            outfile<<name<<" "<<Id<<endl;
-            size++;
-        }while (name != "1" && size < 200);
-        outfile.close();
-    }
-    else{
-        return;
-    }
-    return size -1;
+    string Id;
 
+    if (!outfile.is_open()){
+        return 0;
+    }
+
+    while (size < capacity){
+        cout << "Enter your Name or enter -1 to stop: ";
+        cin >> name[size];
+
+        if (name[size] == "-1"){
+            break;
+        }
+
+        cout << "Enter your id number (BSxxxx): ";
+        cin >> Id;
+        outfile << name[size] << " " << Id << endl;
+        size++;
+    }
+
+    outfile.close();
+    return size;
 }
 
 //Financial management
@@ -86,7 +89,7 @@ bool IsProfit(int Spendings, int reg){
 void addEquipment(string Equipment[][2],int rows, int &count)
 {
     int choice;
-    if (count < 7)
+    if (count < rows)
         do
         {
             bool DoesExists = false;
@@ -788,56 +791,43 @@ void returnEquipment(string name[], int available[],  int assigned[], int count)
 }
 
 
-// EQUIPMENT MENU
-void equipmentMenu()
+            // EQUIPMENT MENU
+void equipmentMenu(string equipment[][2], int rows, int &count)
 {
-    string name[100];
-
-    int quantity[100];
-    int available[100];
-    int assigned[100];
-
-    int count = 0;
     int choice;
 
     do
     {
-        cout << "EQUIPMENT MANAGEMENT"<<endl;
-
-        cout << "1. Add Equipment"<<endl;
-        cout << "2. Delete Equipment"<<endl;
-        cout << "3. Return Equipment"<<endl;
-        cout << "4. Exit"<<endl;
-
-        cout << "Enter Your Choice: "<<endl;
+        cout << "EQUIPMENT MANAGEMENT" << endl;
+        cout << "1. Add Equipment" << endl;
+        cout << "2. Delete Equipment" << endl;
+        cout << "3. Exit" << endl;
+        cout << "Enter Your Choice: ";
         cin >> choice;
 
         switch (choice)
         {
             case 1:
-                if (count < 100)
-                    addEquipment(name, quantity, available, assigned, count);
-                else
-                    cout << "Storage Full!"<<endl;
+                addEquipment(equipment, rows, count);
                 break;
-
             case 2:
-                deleteEquipment(name, quantity, available, assigned, count);
+                deleteEquipment(equipment, rows, count);
                 break;
-
             case 3:
-                returnEquipment(name, available, assigned, count);
+                cout << "Exiting Equipment Management..." << endl;
                 break;
-
-            case 4:
-                cout << "Exiting Equipment Management..."<<endl;
-                break;
-
             default:
-                cout << "Invalid Choice! Try Again."<<endl;
+                cout << "Invalid Choice! Try Again." << endl;
         }
 
-    } while (choice != 4);
+    } while (choice != 3);
+}
+
+void equipmentMenu()
+{
+    string equipment[10][2];
+    int count = 0;
+    equipmentMenu(equipment, 10, count);
 }
 // Saad's module
 //..........................................................................
@@ -993,7 +983,7 @@ void displayPerformances(string name[], string type[],string time[], int total)
     for(int i = 0; i < total; i++)
     {
         cout << "\n========================\n";
-        cout<<"Estimated time to start = "<<time<<endl;
+        cout<<"Estimated time to start = "<<time[i]<<endl;
         cout <<"Type = "<<type[i] << endl;
 
         for(int j = i * 4; j < (i * 4) + 4; j++)
