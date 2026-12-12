@@ -842,283 +842,174 @@ void equipmentMenu()
 // Saad's module
 //..........................................................................
 
-// 1. Initialize 5 hardcoded performances
+// 1. Add Performance Function
 
-void initializePerformances(string name[], string type[], string time[], int &total)
-{
-    name[0] = "Ali";
-    type[0] = "Singing";
-    time[0] = "5PM";
-
-    name[1] = "Ahmed";
-    type[1] = "Dancing";
-    time[1] = "5:30PM";
-
-    name[2] = "Sara";
-    type[2] = "Drama";
-    time[2] = "6PM";
-
-    name[3] = "Hassan";
-    type[3] = "Comedy";
-    time[3] = "6:30PM";
-
-    name[4] = "Ayesha";
-    type[4] = "Music";
-    time[4] = "7PM";
-
-    total = 5;
-}
-
-
-// 2. Add Performance Function
-
-void addPerformance(string name[], string type[], string time[], int &total)
+void addPerformance(string name[], string type[], string time[], int &total, int &name_total)
 {
     int choice;
 
-    if(total < 10)
-    {
-        cout << "\nSelect Performance Type:" << endl;
+    do{
+        cout << "Select Performance Type:" << endl;
         cout << "1. Singing" << endl;
         cout << "2. Dancing" << endl;
         cout << "3. Drama" << endl;
         cout << "4. Comedy" << endl;
-        cout << "5. Music" << endl;
+        cout << "5. Exit" << endl;
 
         cout << "Enter Your Choice: ";
         cin >> choice;
 
-        switch(choice)
-        {
-            case 1:
+        switch(choice){
+            case 1:{
                 type[total] = "Singing";
+                for (int i = 0; i < 4; i++){
+                    cout<<"Enter your name or enter - for "<< 3-i<<" times"<<endl;
+                    cin>>name[name_total];
+                    name_total++;
+                }
+                total++;
                 break;
-
-            case 2:
+            }
+            case 2:{
                 type[total] = "Dancing";
+                for (int i = 0; i < 4; i++)
+                {
+                    cout << "Enter your name or enter - for " << 3 - i << " times" << endl;
+                    cin >> name[name_total];
+                    name_total++;
+                }
+                total++;
                 break;
-
-            case 3:
+            }
+            case 3:{
                 type[total] = "Drama";
+                for (int i = 0; i < 4; i++){
+                    cout << "Enter your name or enter - for " << 3 - i << " times" << endl;
+                    cin >> name[name_total];
+                    name_total++;
+                }
+                total++;
                 break;
-
-            case 4:
+            }
+            case 4:{
                 type[total] = "Comedy";
-                break;
-
-            case 5:
-                type[total] = "Music";
-                break;
-
-            default:
-                cout << "Invalid Performance Type!" << endl;
-                return;
-        }
-
-        cout << "Enter Performer Name: ";
-        cin >> name[total];
-
-        // Check starting time
-
-        bool booked;
-
-        do
-        {
-            booked = false;
-
-            cout << "Enter Starting Time: ";
-            cin >> time[total];
-
-            for(int i = 0; i < total; i++)
-            {
-                if(time[i] == time[total])
-                {
-                    booked = true;
-                    cout << "Time is Already Booked! Enter Another Time." << endl;
-                    break;
+                for (int i = 0; i < 4; i++){
+                    cout << "Enter your name or enter - for " << 3 - i << " times" << endl;
+                    cin >> name[name_total];
+                    name_total++;
                 }
-            }
-
-        }while(booked);
-
-        total++;
-
-        cout << "Performance Added Successfully!" << endl;
-    }
-    else
-    {
-        cout << "Maximum Limit Reached!" << endl;
-    }
-}
-
-
-// 3. Update Performance Function
-
-void updatePerformance(string name[], string type[], string time[], int total)
-{
-    int num;
-    int choice;
-
-    cout << "Enter Performance Number: ";
-    cin >> num;
-
-    if(num >= 1 && num <= total)
-    {
-        cout << "\nSelect What You Want to Update:" << endl;
-        cout << "1. Performer Name" << endl;
-        cout << "2. Performance Type" << endl;
-        cout << "3. Starting Time" << endl;
-
-        cout << "Enter Your Choice: ";
-        cin >> choice;
-
-        switch(choice)
-        {
-            case 1:
-                cout << "Enter New Performer Name: ";
-                cin >> name[num - 1];
-                break;
-
-            case 2:
-                cout << "Select New Performance Type:" << endl;
-                cout << "1. Singing" << endl;
-                cout << "2. Dancing" << endl;
-                cout << "3. Drama" << endl;
-                cout << "4. Comedy" << endl;
-                cout << "5. Music" << endl;
-
-                cout << "Enter Your Choice: ";
-                cin >> choice;
-
-                switch(choice)
-                {
-                    case 1:
-                        type[num - 1] = "Singing";
-                        break;
-
-                    case 2:
-                        type[num - 1] = "Dancing";
-                        break;
-
-                    case 3:
-                        type[num - 1] = "Drama";
-                        break;
-
-                    case 4:
-                        type[num - 1] = "Comedy";
-                        break;
-
-                    case 5:
-                        type[num - 1] = "Music";
-                        break;
-
-                    default:
-                        cout << "Invalid Performance Type!" << endl;
-                        return;
-                }
-                break;
-
-            case 3:
-            {
-                string newTime;
-                bool booked;
-
-                do
-                {
-                    booked = false;
-
-                    cout << "Enter New Starting Time: ";
-                    cin >> newTime;
-
-                    for(int i = 0; i < total; i++)
-                    {
-                        if(i != num - 1 && time[i] == newTime)
-                        {
-                            booked = true;
-                            cout << "Time is Already Booked! Enter Another Time." << endl;
-                            break;
-                        }
-                    }
-
-                }while(booked);
-
-                time[num - 1] = newTime;
+                total++;
                 break;
             }
-
-            default:
+            case 5:{
+                break;
+            }
+            default:{
                 cout << "Invalid Choice!" << endl;
-                return;
+            }
         }
-
-        cout << "Performance Updated Successfully!" << endl;
-    }
-    else
-    {
-        cout << "Invalid Number!" << endl;
-    }
+        if(choice >= 1 && choice <= 4){
+            bool booked;
+            do{
+                booked = false;
+                cout << "Enter Starting Time: ";
+                cin >> time[total - 1];
+                for(int i = 0; i < total - 1; i++){
+                    if(time[i] == time[total - 1]){
+                        booked = true;
+                        cout << "Time is Already Booked!" << endl;
+                        break;
+                    }
+                }
+            }while (booked);
+        }
+    }while(total < 10 && choice != 5);
 }
 
 
-// 4. Remove Performance Function
 
-void removePerformance(string name[], string type[], string time[], int &total)
-{
-    int num;
-
+// 2. Remove Performance Function
+void deletePerformance(string name[], string type[],string time[], int &total, int &name_total){
     if(total == 0)
     {
         cout << "No Performances Available!" << endl;
         return;
     }
 
-    cout << "Enter Performance Number: ";
-    cin >> num;
+    cout << "\nCurrent Performances:\n";
 
-    if(num >= 1 && num <= total)
+    for(int i = 0; i < total; i++)
     {
-        for(int i = num - 1; i < total - 1; i++)
-        {
-            name[i] = name[i + 1];
-            type[i] = type[i + 1];
-            time[i] = time[i + 1];
-        }
-
-        total--;
-
-        cout << "Performance Removed Successfully!" << endl;
+        cout << i + 1 << ". "
+             << type[i]
+             << " at "
+             << time[i]
+             << endl;
     }
-    else
+
+    int del;
+    cout << "\nEnter Performance Number To Delete: ";
+    cin >> del;
+
+    if(del < 1 || del > total)
     {
-        cout << "Invalid Number!" << endl;
+        cout << "Invalid Selection!" << endl;
+        return;
     }
+
+    del--; // convert to array index
+
+    // Shift performance data
+    for(int i = del; i < total - 1; i++)
+    {
+        type[i] = type[i + 1];
+        time[i] = time[i + 1];
+    }
+
+    // Remove corresponding 4 participant slots
+    int startName = del * 4;
+
+    for(int i = startName; i < name_total - 4; i++)
+    {
+        name[i] = name[i + 4];
+    }
+
+    total--;
+    name_total -= 4;
+
+    cout << "Performance Deleted Successfully!" << endl;
 }
 
+// 3. Display Performance Function
 
-// 5. Display Performance Function
-
-void displayPerformances(string name[], string type[], string time[], int total)
+void displayPerformances(string name[], string type[],string time[], int total)
 {
-    cout << "\n========== Performance Schedule ==========" << endl;
-
     if(total == 0)
     {
-        cout << "No Performances Are Available!" << endl;
+        cout << "No performances scheduled.\n";
         return;
     }
 
     for(int i = 0; i < total; i++)
     {
-        cout << "\nPerformance " << i + 1 << ":" << endl;
-        cout << "Name: " << name[i] << endl;
-        cout << "Type: " << type[i] << endl;
-        cout << "Time: " << time[i] << endl;
+        cout << "\n========================\n";
+        cout<<"Estimated time to start = "<<time<<endl;
+        cout <<"Type = "<<type[i] << endl;
+
+        for(int j = i * 4; j < (i * 4) + 4; j++)
+        {
+            if(name[j] != "-")
+                cout << name[j] << endl;
+        }
+
+        if(i != total - 1)
+        {
+            cout << "\nPress Enter when this performance is finished...";
+            cin.get();
+        }
     }
 
-    if(total > 0)
-    {
-        cout << "\nNext Performer: " << name[0] << endl;
-    }
+    cout << "\nAll performances completed.\n";
 }
 
 
@@ -1132,10 +1023,9 @@ void managePerformances(string name[], string type[], string time[], int &total)
     {
         cout << "\n========== Performance Management ==========" << endl;
         cout << "1. Add Performance" << endl;
-        cout << "2. Update Performance" << endl;
-        cout << "3. Remove Performance" << endl;
-        cout << "4. Display Performance" << endl;
-        cout << "5. Exit" << endl;
+        cout << "2. Remove Performance" << endl;
+        cout << "3. Display Performance" << endl;
+        cout << "4. Exit" << endl;
 
         cout << "Enter Your Choice: ";
         cin >> choice;
@@ -1145,16 +1035,11 @@ void managePerformances(string name[], string type[], string time[], int &total)
             case 1:
                 addPerformance(name, type, time, total);
                 break;
-
             case 2:
-                updatePerformance(name, type, time, total);
+                deletePerformance(name, type, time, total);
                 break;
 
             case 3:
-                removePerformance(name, type, time, total);
-                break;
-
-            case 4:
                 displayPerformances(name, type, time, total);
                 break;
 
@@ -1166,7 +1051,7 @@ void managePerformances(string name[], string type[], string time[], int &total)
                 cout << "Invalid Choice!" << endl;
         }
 
-    }while(choice != 5);
+    }while(choice != 4);
 }
 void feedback() {
     int Event_rating;
