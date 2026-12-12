@@ -21,7 +21,7 @@ int registeration(){
         outfile.close();
     }
     else{
-        cout<<"File couldn't open"<<endl;
+        return;
     }
     return size -1;
 
@@ -1015,7 +1015,7 @@ void displayPerformances(string name[], string type[],string time[], int total)
 
 // 6. Main Management Function
 
-void managePerformances(string name[], string type[], string time[], int &total)
+void managePerformances(string name[], string type[], string time[], int &total , int &name_total)
 {
     int choice;
 
@@ -1033,10 +1033,10 @@ void managePerformances(string name[], string type[], string time[], int &total)
         switch(choice)
         {
             case 1:
-                addPerformance(name, type, time, total);
+                addPerformance(name, type, time, total, name_total);
                 break;
             case 2:
-                deletePerformance(name, type, time, total);
+                deletePerformance(name, type, time, total, name_total);
                 break;
 
             case 3:
