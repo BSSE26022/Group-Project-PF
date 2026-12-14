@@ -7,8 +7,6 @@ int main() {
     int registrations = registeration(registeredNames, 200);
     cout << "Number of Registrations = " << registrations << endl;
 
-    int bookingStatus[200] = {};
-    bookingMenu(registeredNames, bookingStatus, registrations);
     string performanceNames[40];
     string performanceTypes[10];
     string performanceTimes[10];
